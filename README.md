@@ -39,7 +39,6 @@ cp wallpaper.png ~/wallpaper.png
 | `SUPER + Return` | Terminal |
 | `SUPER + C` | Close window |
 | `SUPER + E` | File manager (dolphin) |
-| `SUPER + R` | App launcher (rofi) |
 | `SUPER + V` | Toggle float |
 | `SUPER + Space` | Switch keyboard layout (us/ru) |
 | `SUPER + arrows / h j k l` | Focus window |
@@ -53,3 +52,12 @@ cp wallpaper.png ~/wallpaper.png
 
 - Intel + NVIDIA setup uses env vars in `hyprland.lua` (NVIDIA DRM GBM).
 - The config is written in Hyprland's Lua API (`hyprland.lua`).
+
+
+## Screenshots
+
+<img width="1920" height="1080" alt="screenshot-2026-08-28-202807" src="https://github.com/user-attachments/assets/e8a2e783-a405-4e9a-a46e-11eff152ff19" />
+
+## Wallpaper
+
+<img width="1920" height="1080" alt="wallpaper" src="https://github.com/user-attachments/assets/47920113-4f99-4236-97a6-3358b9f8592b" />
