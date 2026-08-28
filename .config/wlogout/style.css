@@ -1,0 +1,53 @@
+* {
+    background:     #0d0d0d;
+    text:           #e8e8e8;
+    selected:       #ffffff;
+    selected-text:  #0d0d0d;
+    hover:          #2a2a2a;
+    urgent:         #cc6666;
+}
+
+window {
+    background-color: @background;
+    border: 2px solid #ffffff;
+    border-radius: 14px;
+    width: 420px;
+    height: 280px;
+}
+
+mainbox {
+    children: [ "buttons" ];
+    background-color: transparent;
+    padding: 28px;
+    spacing: 14px;
+}
+
+buttons {
+    homogeneous: true;
+    spacing: 10px;
+    background-color: transparent;
+}
+
+button {
+    background-color: @hover;
+    text-color: @text;
+    border: 1px solid #3d3d3d;
+    border-radius: 10px;
+    padding: 18px;
+    min-width: 90px;
+    min-height: 70px;
+    cursor: pointer;
+}
+
+button label {
+    font-size: 14px;
+    font-weight: bold;
+    vertical-align: 0.5;
+    horizontal-align: center;
+}
+
+button:selected {
+    background-color: @selected;
+    text-color: @selected-text;
+    border-color: @selected;
+}

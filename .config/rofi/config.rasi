@@ -1,0 +1,122 @@
+/* Rofi - black & white */
+
+configuration {
+    modi:                "drun,run,window";
+    show-icons:          true;
+    terminal:            "kitty";
+    font:                "JetBrainsMono Nerd Font 12";
+    display-drun:        " Apps";
+    display-run:         " Run";
+    display-window:      " Windows";
+}
+
+* {
+    bg:       #0d0d0df2;
+    bg-alt:   #1a1a1a;
+    bg-sel:   #2a2a2a;
+    fg:       #e8e8e8;
+    fg-alt:   #8f8f8f;
+    accent:   #ffffff;
+
+    background-color:   transparent;
+    text-color:         @fg;
+    margin:             0;
+    padding:            0;
+    spacing:            0;
+}
+
+window {
+    width:              40em;
+    border:             2px;
+    border-color:       @accent;
+    border-radius:      12px;
+    background-color:   @bg;
+    padding:            20px;
+    location:           center;
+    anchor:             center;
+    cursor:             "default";
+}
+
+mainbox {
+    children:           [ inputbar, message, listview ];
+    spacing:            14px;
+}
+
+inputbar {
+    children:           [ prompt, entry ];
+    spacing:            10px;
+    padding:            10px 14px;
+    background-color:   @bg-alt;
+    border-radius:      8px;
+}
+
+prompt {
+    text-color:         @accent;
+}
+
+entry {
+    placeholder:        "Search...";
+    placeholder-color:  @fg-alt;
+    text-color:         @fg;
+    background-color:   transparent;
+    blink:              true;
+    cursor:             text;
+}
+
+message {
+    padding:            6px 10px;
+    background-color:   @bg-alt;
+    border-radius:      6px;
+}
+
+listview {
+    lines:              8;
+    columns:            1;
+    spacing:            4px;
+    scrollbar:          false;
+    layout:             vertical;
+}
+
+element {
+    padding:            9px 14px;
+    border-radius:      6px;
+    spacing:            12px;
+    cursor:             pointer;
+}
+
+element selected.normal {
+    background-color:   @bg-sel;
+    text-color:         @accent;
+}
+
+element normal.normal {
+    background-color:   transparent;
+    text-color:         @fg;
+}
+
+element normal.urgent {
+    text-color:         #cc6666;
+}
+
+element selected.urgent {
+    background-color:   @bg-sel;
+    text-color:         #d98d8d;
+}
+
+element normal.active {
+    text-color:         @accent;
+}
+
+element selected.active {
+    background-color:   @bg-sel;
+    text-color:         @accent;
+}
+
+element-icon {
+    size:               28px;
+}
+
+element-text {
+    background-color:   transparent;
+    text-color:         inherit;
+}

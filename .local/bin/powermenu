@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+
+# Simple power menu using rofi (matches the waybar CSS theme)
+# Options: shut down, reboot, sleep, lock, log out
+
+confirm() {
+    local prompt="$1"
+    local ans
+    ans=$(rofi -dmenu -p "$prompt" -mesg "y / n" \
+        -theme-str 'window { width: 22em; }' 2>/dev/null)
+    [[ "$ans" == "y" || "$ans" == "Y" || "$ans" == "yes" ]]
+}
+
+shutdown_cmd() {
+    if confirm "Shut down?"; then
+        systemctl poweroff
+    fi
+}
+
+reboot_cmd() {
+    if confirm "Reboot?"; then
+        systemctl reboot
+    fi
+}
+
+sleep_cmd() {
+    systemctl suspend
+}
+
+lock_cmd() {
+    hyprlock
+}
+
+logout_cmd() {
+    hyprctl dispatch exit
+}
+
+choice=$(
+    printf ' Shut Down\n Reboot\n Sleep\n Lock\n Log Out\n' \
+        | rofi -dmenu -theme-str 'window { width: 22em; }' 2>/dev/null
+)
+
+case "$choice" in
+    *"Shut Down"*) shutdown_cmd ;;
+    *"Reboot"*)    reboot_cmd ;;
+    *"Sleep"*)     sleep_cmd ;;
+    *"Lock"*)      lock_cmd ;;
+    *"Log Out"*)   logout_cmd ;;
+esac

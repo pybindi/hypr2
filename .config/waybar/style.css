@@ -1,0 +1,86 @@
+/* waybar - black & white */
+
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "JetBrainsMono Nerd Font", sans-serif;
+    font-size: 13px;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+}
+
+window#waybar {
+    background-color: rgba(15, 15, 15, 0.95);
+    color: #ffffff;
+    border-bottom: 2px solid #ffffff;
+}
+
+/* workspaces */
+#workspaces button {
+    padding: 0 8px;
+    color: #777777;
+}
+
+#workspaces button.active {
+    color: #000000;
+    background-color: #ffffff;
+    font-weight: bold;
+}
+
+#workspaces button:hover {
+    background-color: #2a2a2a;
+    color: #ffffff;
+}
+
+#workspaces button.urgent {
+    background-color: #ff5555;
+    color: #000000;
+}
+
+/* window title */
+#window {
+    padding: 0 12px;
+    color: #aaaaaa;
+}
+
+/* modules */
+#clock,
+#pulseaudio,
+#backlight,
+#network,
+#battery,
+#tray,
+#custom-power {
+    padding: 0 10px;
+    color: #ffffff;
+}
+
+#clock {
+    font-weight: bold;
+}
+
+#pulseaudio.muted {
+    color: #888888;
+}
+
+#network.disconnected {
+    color: #888888;
+}
+
+#battery.warning {
+    color: #ffcc00;
+}
+
+#battery.critical {
+    color: #ff5555;
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+    50% { background-color: rgba(255, 85, 85, 0.4); }
+}
+
+#custom-power {
+    color: #ffffff;
+}

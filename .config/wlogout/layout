@@ -1,0 +1,24 @@
+button {
+    label = "⏻  Power Off";
+    action = "systemctl poweroff";
+}
+
+button {
+    label = "↻  Reboot";
+    action = "systemctl reboot";
+}
+
+button {
+    label = "⏾  Suspend";
+    action = "systemctl suspend";
+}
+
+button {
+    label = "Hibernate";
+    action = "systemctl hibernate";
+}
+
+button {
+    label = "Logout";
+    action = "hyprctl dispatch exit";
+}
