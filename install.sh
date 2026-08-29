@@ -58,7 +58,6 @@ declare -A PACMAN_DEPS=(
     [waybar]="waybar"
     [dunst]="dunst"
     [rofi]="rofi"
-    [wlogout]="wlogout"
     [kitty]="kitty"
     [hyprpaper]="hyprpaper"
     [dolphin]="dolphin"
@@ -71,6 +70,12 @@ declare -A PACMAN_DEPS=(
     [pipewire-pulse]="pipewire-pulse"
     [hyprlock]="hyprlock"
     [ttf-jetbrains-mono-nerd]="ttf-jetbrains-mono-nerd"
+)
+
+# AUR-only packages (Arch): not available in the official repos.
+declare -A AUR_DEPS=(
+    [wlogout]="wlogout"
+    [grimblast]="grimblast-git"
 )
 
 # DNF / APT package names (best-effort; names vary between distros).
@@ -115,19 +120,19 @@ declare -A APT_DEPS=(
 )
 
 install_deps() {
-    local pkg_mgr mgr deps=() key
+    local pkg_mgr mgr deps=() aur_missing=() key helper=""
     pkg_mgr="$(detect_pkg_mgr)"
 
     case "$pkg_mgr" in
-        pacman)  mgr="pacman";  declare -n TABLE="PACMAN_DEPS" ;;
-        dnf)     mgr="dnf";     declare -n TABLE="DNF_DEPS"    ;;
-        apt)     mgr="apt";     declare -n TABLE="APT_DEPS"    ;;
+        pacman)  mgr="pacman"; declare -n TABLE="PACMAN_DEPS" ;;
+        dnf)     mgr="dnf";    declare -n TABLE="DNF_DEPS"    ;;
+        apt)     mgr="apt";    declare -n TABLE="APT_DEPS"    ;;
         *)
             warn "Unknown package manager — skipping dependency install."
             warn "Install manually: Hyprland, Waybar, Dunst, rofi, Wlogout,"
             warn "Kitty, hyprpaper, dolphin, nm-applet, grim, slurp,"
-            warn "playerctl, brightnessctl, wireplumber, pipewire-pulse,"
-            warn "hyprlock and a Nerd Font."
+            warn "grimblast, playerctl, brightnessctl, wireplumber,"
+            warn "pipewire-pulse, hyprlock and a Nerd Font."
             return ;;
     esac
 
@@ -137,29 +142,56 @@ install_deps() {
         fi
     done
 
-    if ((${#deps[@]} == 0)); then
+    # Arch-only: wlogout and grimblast live in the AUR — needs yay/paru.
+    if [[ "$pkg_mgr" == "pacman" ]]; then
+        command -v paru >/dev/null 2>&1 && helper="paru"
+        command -v yay  >/dev/null 2>&1 && helper="yay"
+        for key in "${!AUR_DEPS[@]}"; do
+            if ! command -v "$key" >/dev/null 2>&1; then
+                aur_missing+=("${AUR_DEPS[$key]}")
+            fi
+        done
+    fi
+
+    if ((${#deps[@]} == 0)) && ((${#aur_missing[@]} == 0)); then
         say "All dependencies are already installed."
         return
     fi
 
-    say "Installing missing dependencies with $mgr:"
-    printf '   %s\n' "${deps[@]}"
-    printf "${Y}This will use sudo.${R}\n"
-    read -r -p "Continue? [Y/n] " ans
-    [[ "${ans:-y}" =~ ^[Yy]$ ]] || { warn "Skipping dependency install."; return; }
+    if ((${#deps[@]})); then
+        say "Installing missing dependencies with $mgr:"
+        printf '   %s\n' "${deps[@]}"
+        printf "${Y}This will use sudo.${R}\n"
+        read -r -p "Continue? [Y/n] " ans
+        [[ "${ans:-y}" =~ ^[Yy]$ ]] || { warn "Skipping dependency install."; return; }
 
-    case "$mgr" in
-        pacman)
-            sudo pacman -S --needed "${deps[@]}"
-            ;;
-        dnf)
-            sudo dnf install -y "${deps[@]}"
-            ;;
-        apt)
-            sudo apt update
-            sudo apt install -y "${deps[@]}"
-            ;;
-    esac
+        case "$mgr" in
+            pacman)
+                sudo pacman -S --needed "${deps[@]}"
+                ;;
+            dnf)
+                sudo dnf install -y "${deps[@]}"
+                ;;
+            apt)
+                sudo apt update
+                sudo apt install -y "${deps[@]}"
+                ;;
+        esac
+    fi
+
+    if ((${#aur_missing[@]})); then
+        if [[ -n "$helper" ]]; then
+            say "Installing AUR packages with $helper:"
+            printf '   %s\n' "${aur_missing[@]}"
+            "$helper" -S --needed "${aur_missing[@]}"
+        else
+            warn "AUR-only packages missing (no AUR helper found):"
+            printf '   %s\n' "${aur_missing[@]}"
+            warn "Install an AUR helper first, e.g.:"
+            warn "  git clone https://aur.archlinux.org/yay.git && cd yay && makepkg -si"
+            warn "then re-run ./install.sh"
+        fi
+    fi
 }
 
 backup_and_copy() {
