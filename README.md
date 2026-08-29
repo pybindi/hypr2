@@ -20,6 +20,27 @@ Requirements: Hyprland, Waybar, Dunst, Rofi, Wlogout, Kitty, hyprpaper,
 `grimblast`, `playerctl`, `brightnessctl`, `wpctl` (wireplumber),
 a [Nerd Font](https://www.nerdfonts.com) (JetBrainsMono Nerd Font used here).
 
+The installer backs up existing configs before overwriting, copies all
+configs, installs the power menu script and the wallpaper, and can install
+missing dependencies (`pacman`, `dnf`, `apt` supported).
+
+### One command (recommended)
+
+Clone and install in a single line:
+
+```sh
+git clone https://github.com/pybindi/hypr2.git && cd hypr2 && ./install.sh
+```
+
+Run it again any time with `--deps` to also install missing dependencies:
+
+```sh
+./install.sh
+./install.sh --deps
+```
+
+### Manual install
+
 ```sh
 # copy configs
 cp -r .config/* ~/.config/
@@ -27,6 +48,7 @@ cp -r .config/* ~/.config/
 # power menu script
 mkdir -p ~/.local/bin
 cp .local/bin/powermenu ~/.local/bin/
+chmod +x ~/.local/bin/powermenu
 
 # wallpaper (path referenced by hyprpaper.conf)
 cp wallpaper.png ~/wallpaper.png
