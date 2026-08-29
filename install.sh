@@ -5,11 +5,11 @@
 #   - backs up existing configs,
 #   - copies the rice configs into ~/.config,
 #   - installs the power menu script and the wallpaper,
-#   - optionally installs missing dependencies via your package manager.
+#   - installs missing dependencies via your package manager.
 #
 # Usage:
-#   ./install.sh                 # copy configs (skips dependency install)
-#   ./install.sh --deps          # copy configs AND install dependencies
+#   ./install.sh                  # install dependencies + copy configs
+#   ./install.sh --no-deps        # copy configs only
 #   ./install.sh --help
 
 set -euo pipefail
@@ -37,12 +37,12 @@ usage() {
 hypr2 installer
 
 Options:
-  --deps    also install missing dependencies with the system package manager
+  --no-deps skip dependency install, only copy configs
   --help    show this help
 
 Examples:
-  ./install.sh        copy configs and set up wallpaper + scripts
-  ./install.sh --deps additionally install Hyprland, Waybar, rofi, etc.
+  ./install.sh                     install deps (prompt) + copy configs
+  ./install.sh --no-deps           just copy configs and set up wallpaper + scripts
 EOF
 }
 
@@ -115,7 +115,7 @@ declare -A APT_DEPS=(
 )
 
 install_deps() {
-    local pkg_mgr mgr deps=() key absence=0
+    local pkg_mgr mgr deps=() key
     pkg_mgr="$(detect_pkg_mgr)"
 
     case "$pkg_mgr" in
@@ -144,7 +144,7 @@ install_deps() {
 
     say "Installing missing dependencies with $mgr:"
     printf '   %s\n' "${deps[@]}"
-    printf '${Y}This will use sudo.\n${R}'
+    printf "${Y}This will use sudo.${R}\n"
     read -r -p "Continue? [Y/n] " ans
     [[ "${ans:-y}" =~ ^[Yy]$ ]] || { warn "Skipping dependency install."; return; }
 
@@ -191,11 +191,11 @@ backup_and_copy() {
     cp "$SRC/wallpaper.png" "$HOME/wallpaper.png"
 }
 
-install_deps_flag=0
+install_deps_flag=1
 
 for arg in "$@"; do
     case "$arg" in
-        --deps) install_deps_flag=1 ;;
+        --no-deps) install_deps_flag=0 ;;
         --help|-h) usage; exit 0 ;;
         *) die "Unknown argument: $arg (see --help)" ;;
     esac

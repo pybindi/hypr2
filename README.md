@@ -39,11 +39,16 @@ leftover folder and run it again:
 rm -rf hypr2 && git clone https://github.com/pybindi/hypr2.git && cd hypr2 && ./install.sh
 ```
 
-Run it again any time with `--deps` to also install missing dependencies:
+The installer checks what dependencies (`waybar`, `dunst`, `rofi`, etc.) are
+missing, asks for confirmation and installs them with your package manager
+(`pacman`, `dnf`, `apt`), then copies the configs. Use `--no-deps` to skip the
+dependency step. On first run it will prompt for your `sudo` password.
 
 ```sh
+# full install (deps + configs)
 ./install.sh
-./install.sh --deps
+# configs only
+./install.sh --no-deps
 ```
 
 ### Manual install
