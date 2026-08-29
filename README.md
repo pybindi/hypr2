@@ -32,6 +32,13 @@ Clone and install in a single line:
 git clone https://github.com/pybindi/hypr2.git && cd hypr2 && ./install.sh
 ```
 
+If `git clone` fails with `destination path 'hypr2' already exists`, remove the
+leftover folder and run it again:
+
+```sh
+rm -rf hypr2 && git clone https://github.com/pybindi/hypr2.git && cd hypr2 && ./install.sh
+```
+
 Run it again any time with `--deps` to also install missing dependencies:
 
 ```sh
